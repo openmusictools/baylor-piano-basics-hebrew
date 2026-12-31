@@ -1,7 +1,5 @@
-# יסודות הפסנתר — מהדורה עברית עצמאית
+# יסודות הפסנתר — מהדורת ביקורת
 
-[לקריאה באתר](https://openmusictools.github.io/baylor-piano-basics-hebrew/) · [PDF ותמונות PNG](https://github.com/openmusictools/baylor-piano-basics-hebrew/releases/tag/v0.1.0-preview) · [דף הבית של כלי מוזיקה פתוחים](https://openmusictools.github.io/)
+[לקריאה באתר](https://openmusictools.github.io/baylor-piano-basics-hebrew/) · [PDF ותמונות](https://github.com/openmusictools/baylor-piano-basics-hebrew/releases/tag/v0.2.0-review)
 
-Baylor Piano Basics מאת Michael Clark, ©2026. תרגום עצמאי בסיוע AI, בעבודה; ללא חסות רשמית. טקסט ועיבוד בכפוף ל־CC BY-NC-SA 4.0 ולחריגי הנכסים. חומר ללא היתר ברור נשאר מציין מקום. טרם הושלמו הגהה מקצועית אנושית, כל בדיקות התווים והאצבוע והתצוגה המלאה.
-
-מאגר זה מכיל את האתר המוכן להפצה. ה־PDF והתמונות מצורפים לריליס. קובצי המקור הקפואים וחומר מוחזק אינם נכללים.
+Baylor Piano Basics מאת Michael Clark, ©2026. תרגום עצמאי בסיוע AI, ללא חסות רשמית. טקסט ועיבוד בכפוף ל־CC BY-NC-SA 4.0 ולחריגי הנכסים. טרם הושלמו הגהה מקצועית ובדיקה מוזיקלית וחזותית מלאה. 37 נכסים ו־11 יחידות מלל אינם כלולים או מסומנים כמוחזקים.

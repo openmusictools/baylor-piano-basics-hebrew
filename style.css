@@ -1,4 +1,4 @@
-@font-face{font-family:BookHebrew;src:url('assets/source/DejaVuSans.ttf')}@font-face{font-family:BookHebrew;src:url('assets/source/DejaVuSans-Bold.ttf');font-weight:700}@font-face{font-family:BookMusic;src:url('assets/source/NotoMusic-Regular.ttf')}
+@font-face{font-family:BookHebrew;src:url('assets/fonts/DejaVuSans.ttf')}@font-face{font-family:BookHebrew;src:url('assets/fonts/DejaVuSans-Bold.ttf');font-weight:700}@font-face{font-family:BookMusic;src:url('assets/fonts/NotoMusic-Regular.ttf')}
 :root{font-family:BookHebrew,BookMusic,sans-serif;color:#183c43;background:#f6f8f7;font-size:17px;line-height:1.85}*{box-sizing:border-box}body{margin:0}a{color:#14665e;text-underline-offset:.2em}a:focus-visible,button:focus-visible{outline:3px solid #bb6918;outline-offset:4px}.site-header{padding:15px max(20px,calc((100% - 1120px)/2));border-bottom:1px solid #d0dfdb;background:#fff}.site-header a{font-weight:bold;text-decoration:none}.layout{display:grid;grid-template-columns:245px minmax(0,820px);gap:38px;max-width:1160px;margin:auto;padding:26px 24px}.toc{max-height:85vh;overflow:auto;position:sticky;top:16px;align-self:start;border:1px solid #c8d9d4;padding:12px;border-radius:8px;background:white}.toc a{display:block;font-size:13px;padding:5px;text-decoration:none}.toc a[aria-current]{background:#dfede6;font-weight:bold}.toc summary{font-weight:bold;cursor:pointer}.toc details{border-bottom:1px solid #e4eae7;padding:5px}main{min-width:0;background:#fff;padding:32px;border:1px solid #dbe5e1;border-radius:8px}h1{font-size:31px;line-height:1.4;color:#163f45}h2{font-size:25px;line-height:1.5;border-bottom:1px solid #e0e8e4;padding-bottom:.2em;margin-top:1.8em}h3{font-size:21px;line-height:1.5;margin-top:1.6em}p,li{overflow-wrap:anywhere}img{display:block;max-width:100%;height:auto;object-fit:contain;background:white;margin:14px auto}figure{margin:18px 0}figure figcaption,.asset-note{font-size:12px;line-height:1.6;color:#526c65}table{border-collapse:collapse;width:100%;table-layout:fixed;margin:18px 0;font-size:14px}td,th{border:1px solid #cfddd7;padding:8px;vertical-align:top;overflow-wrap:anywhere}th{background:#edf4ef}table img{width:100%;height:auto}bdi,code,[dir=ltr]{unicode-bidi:isolate}bdi{font-family:BookHebrew,BookMusic,sans-serif}code,pre{direction:ltr;text-align:left;overflow-wrap:anywhere;white-space:pre-wrap}.status,.editorial,.media-note,.held{padding:12px 16px;border-inline-start:4px solid #c48b24;background:#fff7e3;margin:15px 0;font-size:14px;line-height:1.7}.held{border:1px dashed #b8965d}.source-credit{font-size:12px;margin-top:24px;border-top:1px solid #d8e4dc;padding-top:16px}.chapter-nav{display:flex;justify-content:space-between;gap:20px;margin-top:35px}.chapter-nav a{max-width:47%}.source-refs{font-size:11px;color:#536c64}.source-refs a{padding:0 3px}.hero{padding:25px 0}.hero h1{font-size:42px}.pill{display:inline-block;font-size:13px;padding:4px 13px;background:#e1eee7;border-radius:20px}.skip{position:absolute;top:-200px}.skip:focus{top:10px;background:#fff;z-index:10}.cover{min-height:70vh}.compact{font-size:14px}.full-toc li{margin-bottom:5px}.print-only{display:none}footer{max-width:1100px;margin:20px auto;padding:20px;font-size:13px}.figure-block.medium-image img{max-height:330px}.figure-block.small-image img{max-height:220px}
 @media(max-width:760px){.layout{display:block;padding:12px}.toc{position:static;max-height:none;margin-bottom:16px}.toc>details{display:none}.toc.open>details{display:block}.toc>button{display:block!important;width:100%;padding:10px;background:#edf4ef;border:1px solid #c8d9d4;font:inherit;color:inherit}main{padding:20px 16px}h1{font-size:27px}h2{font-size:23px}table{font-size:12px}td,th{padding:5px}.hero h1{font-size:34px}.chapter-nav{font-size:14px}}.toc>button{display:none}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @page{size:A4;margin:17mm 16mm 19mm;@bottom-center{content:counter(page);font:9pt BookHebrew}}
@@ -22,3 +22,211 @@
 
 @media print{.appendix-example{break-inside:avoid}}
 @media print{.repertoire-index-table td:nth-child(2) bdi{white-space:nowrap}}
+
+.repertoire-scroll{overflow-x:auto}
+.repertoire-scroll:focus-visible{outline:2px solid #0b675f;outline-offset:-2px}
+.repertoire-scroll-hint{display:none}
+@media screen and (max-width:760px){
+ .repertoire-scroll-hint{display:block;font-size:.9rem}
+ .repertoire-scroll>.repertoire-index-table{min-width:38rem;margin-top:0}
+}
+
+/* Keep the chapter 22 credit with the final score without scaling notation. */
+@media print {
+  #repertoire-2 .repertoire-22-final img { margin-top: 5px; margin-bottom: 5px; }
+  #repertoire-2 .repertoire-22-final .asset-note { margin-top: 4px; margin-bottom: 4px; }
+  #repertoire-2 .repertoire-22-final .media-note { margin-top: 5px; margin-bottom: 5px; padding-top: 3pt; padding-bottom: 3pt; }
+  #repertoire-2 .source-credit { margin-top: 9px; padding-top: 6px; }
+}
+
+@media print {
+  .source-correction-note { font-size: 8pt; margin: 4px 0; }
+}
+
+/* Preserve chapter 30 exercise context in the print edition. */
+@media print{
+ .two-octave-scales .scale-hand .figure-block{margin-block:4pt}
+ .two-octave-scales .scale-hand p{margin-block:3pt}
+ .two-octave-scales .scale-hand .asset-note,.two-octave-scales .scale-hand .figcaption{line-height:1.35}
+ .two-octave-scales h2{margin-block:9pt 5pt}
+ .two-octave-scales .source-credit{margin-top:6pt;padding-top:5pt}
+}
+
+/* Keep the shared seven-box worksheet with its chapter 40 directions. */
+@media print{
+ #diatonic-chord-crawls .group-block:has(>.very-tiny){break-inside:avoid}
+ #diatonic-chord-crawls .very-tiny img[src$="/6808a310ce96013572dd.png"]{
+  width:230pt;margin-block:4pt
+ }
+ #diatonic-chord-crawls .very-tiny .asset-note{margin-block:3pt}
+ #diatonic-chord-crawls .source-credit{margin-top:5pt;padding-top:4pt}
+}
+
+/* Fit chapter 35's source credit alongside the score and demonstration. */
+@media print{
+ #repertoire-4 h2{margin-block:10pt 5pt}
+ #repertoire-4 .composer-credit,#repertoire-4 .asset-note{margin-block:4pt}
+ #repertoire-4 .keep-exercise img{margin-block:5px}
+ #repertoire-4 .media-note{margin-block:4pt;padding-block:3pt}
+ #repertoire-4 .source-credit{margin-top:5pt;padding-top:4pt}
+}
+@media print{
+ #repertoire-4 .keep-exercise img{width:92%;max-height:163mm;object-fit:contain}
+}
+
+/* Keep chapter 57 headings and credits with the three full scores. */
+@media print{
+ #repertoire-6 h2{margin-block:10pt 5pt}
+ #repertoire-6 .composer-credit,#repertoire-6 .asset-note{margin-block:4pt}
+ #repertoire-6 .keep-exercise img{width:auto;max-height:170mm;object-fit:contain;margin-block:5px}
+ #repertoire-6 .media-note{margin-block:4pt;padding-block:3pt}
+ #repertoire-6 .source-credit{margin-top:5pt;padding-top:4pt}
+}
+
+/* Keep the chapter 66 title, Haydn score and demonstration on the opening page. */
+@media print{
+ #repertoire-7 .keep-exercise:has(> h2[data-tu="1"]) img.score-image{width:auto;max-height:176mm;object-fit:contain;margin-block:7px}
+}
+
+/* Fit the complete final open score and chapter attribution together in chapter 74. */
+@media print{
+ #score-reading-3 .keep-exercise:has(> h2[data-tu="8"]) .figure-block img{width:auto;max-height:195mm;object-fit:contain;margin-block:7px}
+}
+
+
+/* Keep the paired scores and their associated demonstration links together by page. */
+@media print{
+ #repertoire-8 .repertoire75-start h2{margin-top:12pt;margin-bottom:5pt}
+ #repertoire-8 .repertoire75-tail,#repertoire-8 .repertoire75-start.repertoire-separation{break-before:page}
+ #repertoire-8 .repertoire75-start img{width:auto;max-height:176mm;object-fit:contain;margin-block:6px}
+ #repertoire-8 .repertoire75-tail img{width:auto;max-height:185mm;object-fit:contain;margin-block:6px}
+}
+
+/* Keep the accompaniment and song materials intact in the PDF. */
+@media print{
+ #accompaniment-project .accompaniment-example img,
+ #accompaniment-project .accompaniment-song .figure-block:not(.tiny-image) img{width:auto;max-height:177mm;object-fit:contain;margin-block:5px}
+ #accompaniment-project .accompaniment-example .figure-block:first-of-type img{max-height:37mm}
+ #accompaniment-project .accompaniment-example .figure-block:last-of-type img{max-height:158mm}
+ #accompaniment-project .accompaniment-song h2,#accompaniment-project .accompaniment-song h3,#accompaniment-project .accompaniment-example h2{margin-block:7pt 4pt}
+ #accompaniment-project .accompaniment-song :is(.asset-note,.figcaption),#accompaniment-project .accompaniment-example .asset-note{margin-block:4pt}
+}
+
+/* Keep open scores and their source captions on the same PDF page. */
+@media print{
+ #score-reading-4 .open-score83 img{width:auto;max-height:169mm;object-fit:contain;margin-block:7px}
+ #score-reading-4 .open-score83 h2{margin-block:12pt 5pt}
+ #score-reading-4 .open-score83 :is(.asset-note,.figcaption){margin-block:4pt}
+}
+
+@media print{
+ #repertoire-9 .repertoire84 img.score-image{width:auto;max-height:162mm;object-fit:contain;margin-block:6px}
+ #repertoire-9 .repertoire84 h2{margin-block:10pt 5pt}
+ #repertoire-9 .repertoire84 :is(.asset-note,.composer-credit,.media-note){margin-block:4pt}
+}
+
+@media print{
+ #accompaniment-styles .accompaniment90-theory .asset-note{margin-block:3pt}
+ #accompaniment-styles .accompaniment90-theory img{margin-block:6px}
+ #accompaniment-styles .accompaniment90-theory table{margin-block:5pt}
+}
+
+@media print{
+ #accompaniment-styles .accompaniment90-practice img.score-image{width:auto;max-height:152mm;object-fit:contain;margin-block:6px}
+ #accompaniment-styles .accompaniment90-practice h3{margin-block:12pt 5pt}
+ #accompaniment-styles .accompaniment90-practice .asset-note{margin-block:4pt}
+}
+
+@media print{
+ #introduction-to-chorales .chorale91-prep img,#introduction-to-chorales .chorale91-example img{margin-block:6px}
+ #introduction-to-chorales .chorale91-prep .asset-note,#introduction-to-chorales .chorale91-example .asset-note{margin-block:4pt}
+ #introduction-to-chorales .chorale91-prep h3{margin-block:8pt 4pt}
+}
+
+@media print{
+ #hymn-excerpts-1 .hymn92 img{margin-block:6px}
+ #hymn-excerpts-1 .hymn92 .asset-note{margin-block:4pt}
+ #hymn-excerpts-1 .hymn92 h2{margin-block:10pt 5pt}
+}
+
+@media print{
+ #score-reading-5 .open-score93 img{width:auto;max-height:166mm;object-fit:contain;margin-block:7px}
+ #score-reading-5 .open-score93 h2{margin-block:9pt 5pt}
+ #score-reading-5 .open-score93 :is(.asset-note,.figcaption){margin-block:4pt}
+}
+
+@media print {
+ #repertoire-10 :is(.repertoire94-head,.repertoire94-tail) img.score-image{width:auto;max-height:156mm;object-fit:contain;margin-block:6px}
+ #repertoire-10 .repertoire94-tail img.score-image{max-height:152mm}
+ #repertoire-10 .repertoire94-tail{break-before:page}
+ #repertoire-10 .repertoire94-head h2{margin-block:10pt 5pt}
+ #repertoire-10 :is(.repertoire94-head,.repertoire94-tail) :is(.asset-note,.composer-credit,.media-note){margin-block:4pt}
+}
+
+@media print {
+ #d-flat-a-flat-and-e-flat-major-arpeggios .arpeggio95-hand img{max-height:31mm;width:auto;max-width:100%;object-fit:contain;margin-block:4px}
+ #d-flat-a-flat-and-e-flat-major-arpeggios .arpeggio95-hand :is(.asset-note,.figcaption){margin-block:3pt}
+}
+
+@media print {
+ #score-reading-6 .open-score99 img{width:auto;max-height:168mm;object-fit:contain;margin-block:7px}
+ #score-reading-6 .open-score99 h2{margin-block:9pt 5pt}
+ #score-reading-6 .open-score99 :is(.asset-note,.figcaption){margin-block:4pt}
+}
+
+@media print {
+ #repertoire-11 .repertoire100-head img{width:auto;max-height:162mm;object-fit:contain;margin-block:6px}
+ #repertoire-11 .repertoire100-tail img{width:auto;max-height:182mm;object-fit:contain;margin-block:6px}
+ #repertoire-11 .repertoire100-tail,#repertoire-11 .repertoire100-head:has(h2[data-tu="3"]),#repertoire-11 .repertoire100-head.repertoire-separation{break-before:page}
+ #repertoire-11 .repertoire100-head h2{margin-block:9pt 5pt}
+ #repertoire-11 :is(.repertoire100-head,.repertoire100-tail) :is(.asset-note,.composer-credit,.media-note){margin-block:4pt}
+}
+
+@media print {
+ #b-flat-e-flat-a-flat-major-scales .scale101-hand img{max-height:31mm;width:auto;max-width:100%;object-fit:contain;margin-block:4px}
+ #b-flat-e-flat-a-flat-major-scales .scale101-hand :is(.asset-note,.figcaption){margin-block:3pt}
+}
+
+@media print { #b-flat-e-flat-a-flat-major-scales .composer-bio{break-inside:avoid} #b-flat-e-flat-a-flat-major-scales .composer-bio img{max-height:86mm;width:auto;object-fit:contain} }
+
+@media print {
+ #b-flat-major-arpeggio .arpeggio102-hand img{max-height:31mm;width:auto;max-width:100%;object-fit:contain;margin-block:4px}
+ #b-flat-major-arpeggio .arpeggio102-hand :is(.asset-note,.figcaption){margin-block:3pt}
+}
+
+@media print {
+ #score-reading-7 .open-score105 img{width:auto;max-height:166mm;object-fit:contain;margin-block:7px}
+ #score-reading-7 .open-score105 h2{margin-block:9pt 5pt}
+ #score-reading-7 .open-score105 :is(.asset-note,.figcaption){margin-block:4pt}
+}
+
+@media print {
+ #repertoire-12 .repertoire106-head img{max-height:158mm;width:auto;object-fit:contain;margin-block:6px}
+ #repertoire-12 .repertoire106-head :is(.asset-note,.composer-credit,.media-note){margin-block:4pt}
+ #repertoire-12 .repertoire106-head h2{margin-block:9pt 5pt}
+}
+
+@media print {
+ #repertoire-14 h2[data-tu="1"] bdi:last-child{display:inline-block;white-space:nowrap}
+ #repertoire-14 img[src$="f312c8118dfa6c4517ef.png"]{width:auto;max-height:171mm;object-fit:contain}
+}
+
+@media print {
+ .laredo-109 .figure-block img.wp-image-3068 { width:auto; max-height:157mm; object-fit:contain; margin:4pt auto; }
+ .laredo-109 .figure-block img:not(.wp-image-3068) { max-height:27mm; object-fit:contain; margin:4pt auto; }
+ .laredo-109 h2 { margin: 5pt 0 7pt; }
+ .laredo-109 p { margin-block: 3pt; }
+}
+
+/* The chapter cover has its own source credit; the next book chapter already starts on a new page. */
+@media print{#cover .cover{break-after:auto}}
+/* Keep the final credit with the final example without altering source assets. */
+@media print {
+ #more-vocal-warm-ups img.wp-image-2997 {width:auto;max-height:196mm;object-fit:contain;margin-block:5pt}
+ #more-vocal-warm-ups .source-credit {margin-top:8pt;padding-top:5pt}
+ #harmonization-11 img[src$="22afa809604dec32c473.png"] {width:auto;max-height:174mm;object-fit:contain;margin-block:5pt}
+ #harmonization-12 img[src$="fc51185a29f2dcd17389.png"] {width:auto;max-height:170mm;object-fit:contain;margin-block:5pt}
+ #harmonization-11 .tight-block:has(>h2[data-tu="11"]) .tiny-image img,
+ #harmonization-12 .keep-exercise:has(>h2[data-tu="6"]) .tiny-image img {margin-block:3pt}
+ #harmonization-11 .source-credit, #harmonization-12 .source-credit {margin-top:8pt;padding-top:5pt}
+}
