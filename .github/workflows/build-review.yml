@@ -1,0 +1,33 @@
+name: Build Baylor public review draft
+on:
+  push:
+    branches: [review-v0.2.0]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y libpango-1.0-0 libpangoft2-1.0-0
+      - run: pip install weasyprint==68.0 PyMuPDF==1.26.6 Pillow==13.0.0
+      - run: python -u tools/build_release.py
+      - name: Save verified checksums and public manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: review-checks
+          if-no-files-found: error
+          path: |
+            review-checks.json
+            release/PUBLICATION-MANIFEST.json
+            release/SHA256SUMS*.txt
+      - name: Create a draft release only after all validation succeeded
+        run: gh release create v0.2.0-review --draft --target "$GITHUB_SHA" --title "מהדורת ביקורת 0.2.0" --notes "תרגום בסיוע AI. לא הושלמו הגהה וביקורת מוזיקלית מקצועית; דוגמאות חסרות מסומנות. הגרסה הקודמת נשמרת." release/*
+        env:
+          GH_TOKEN: ${{ github.token }}

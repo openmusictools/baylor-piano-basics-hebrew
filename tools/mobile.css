@@ -1,0 +1,19 @@
+@page { size:108mm 192mm; margin:8mm 7mm 11mm; @bottom-center { content:counter(page); font:8pt BookHebrew } }
+@media print {
+ :root {font-size:10pt;line-height:1.48;}
+ .cover{padding-top:15mm!important;}
+ h1,.hero h1,.unit-overview h1{font-size:19pt!important;}
+ h2,.unit-overview h2{font-size:14pt!important;}
+ h3{font-size:12pt!important;}
+ h1,h2,h3{overflow-wrap:anywhere;}
+ .full-toc{font-size:8.5pt!important;}
+ .full-toc li{margin-bottom:3pt;}
+ img{max-width:100%!important;max-height:149mm!important;object-fit:contain!important}
+ table{font-size:7.3pt!important;max-width:100%!important;table-layout:fixed!important}
+ td,th{padding:2pt!important;overflow-wrap:anywhere!important}
+ .repertoire-index-table td:nth-child(2) bdi{white-space:normal!important;}
+ .status,.editorial,.media-note,.held{font-size:8.5pt!important;padding:4pt 6pt!important;}
+ .source-credit,.asset-note{font-size:7.5pt!important;}
+ .fingering-chain,.musical-formula>bdi,.chord-chart-legend bdi{white-space:normal!important;}
+ .book-chapter{break-before:page;}
+}
