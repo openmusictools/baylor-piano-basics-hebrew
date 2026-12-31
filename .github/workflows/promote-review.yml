@@ -1,0 +1,35 @@
+name: Publish verified review release
+on:
+  push:
+    branches: [promote-v0.2.0-review]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Verify pinned release and archive before promoting
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import subprocess as sp, json
+          def api(path,*opts):
+              return json.loads(sp.check_output(['gh','api','repos/openmusictools/baylor-piano-basics-hebrew/'+path,*opts]))
+          old='57705919d977709f6c07fe96bb2d69c388f7feab'
+          for ref,sha in [('main',old),('archive-pre-review-2026-12-30',old),('review-v0.2.0','3705c730d03a6b247d85f689e4ee5e9983574831'),('review-staging-v0.2.0','8190fcfed3c6a937c5b1e380075ad0cc4dce8a49')]:
+              assert api('branches/'+ref)['commit']['sha']==sha
+          assert api('actions/runs/52874720242')['conclusion']=='success'
+          path='releases/504735464'
+          def check(r,draft):
+              assert r['id']==504735464 and r['tag_name']=='v0.2.0-review' and r['draft']==draft
+              assert r['target_commitish']=='3705c730d03a6b247d85f689e4ee5e9983574831'
+              assert len(r['assets'])==7 and all(i['state']=='uploaded' for i in r['assets'])
+              assert {i['name']:[i['size'],i['digest'],i['id']] for i in r['assets']}=={"baylor-piano-basics-hebrew-draft.pdf":[94086727,"sha256:8098bd862576bf66afade614959e7c0671b6b0315d3cbcd8b2cab5968ff99506",975110004],"baylor-piano-basics-hebrew-mobile-png.zip":[112126317,"sha256:1a4422dc021e0292efeeb174d8da93c285cbd204d114090e28fef441936744fe",975110009],"baylor-piano-basics-hebrew-mobile.pdf":[94102361,"sha256:9f56168173e59c720c99c47c2b0c8a3f83db4d7f925531a1cfd56df893137bdd",975110061],"PUBLICATION-MANIFEST.json":[170294,"sha256:ffba24f38a1e2b4ed24deb1f035fb1eaf10d116f36c4e02ee3c6603ae9219d35",975110008],"SHA256SUMS-MOBILE.txt":[212,"sha256:8219138225c3d276005cf83efa2474e8a2ed53078e4bd39e337d2b502b0cf601",975110005],"SHA256SUMS.txt":[186,"sha256:c9c3ce523b5db2765c7bec0bac1db24ebda8843f4177f6421681ba0c9ea58496",975110013],"site-content.zip":[89696661,"sha256:267ff6ef60e890fb8f1b1367920586a60941383727ca5a523ce770ea0766caac",975110063]}
+          check(api(path),True)
+          result=api(path,'-X','PATCH','-F','draft=false','-F','prerelease=true')
+          check(result,False)
+          assert result['prerelease']
+          PY
